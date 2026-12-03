@@ -42,7 +42,7 @@ def overview(frames,pages,df):
     from research_platform_ui import quick_start
     quick_start()
     with st.expander('More tools', expanded=False):
-        shortcuts=[('Loan forecasting',NEW_PAGES[1]),('Conference finder',NEW_PAGES[2]),('Zotero',NEW_PAGES[3]),('Agentic research','12D. Agentic Research Mode'),('ITA / public funding','12A.1 ITA / public-funding decision support'),('GAMS Studio','12A.1B GAMS-compatible ITA Studio'),('Methods','13. Methods & reproducibility'),('LLM connector','24. LLM connector setup')]
+        shortcuts=[('Scrooge','26. Scrooge / publication economics'),('ITA comparative laboratory','12A.1C ITA comparative laboratory'),('Loan forecasting',NEW_PAGES[1]),('Conference finder',NEW_PAGES[2]),('Zotero',NEW_PAGES[3]),('Agentic research','12D. Agentic Research Mode'),('ITA / public funding','12A.1 ITA / public-funding decision support'),('GAMS Studio','12A.1B GAMS-compatible ITA Studio'),('Methods','13. Methods & reproducibility'),('LLM connector','24. LLM connector setup')]
         from research_platform_ui import route
         for i in range(0,len(shortcuts),4):
             for col,(label,target) in zip(st.columns(4),shortcuts[i:i+4]):
@@ -131,6 +131,9 @@ def loans(df):
 def conferences():
     st.header('Conference & calls for papers discovery'); st.caption('Live search uses Brave Search API; search results are unverified leads, not confirmed open calls. Only the query is sent, not datasets.')
     query=st.text_input('Research field, topic, region or year'); key=st.text_input('Brave Search API key (session only)',type='password')
+    tariff=st.number_input('Brave tariff (USD per 1,000 requests)',min_value=0.,value=5.,step=.5,key='cfp_tariff'); st.caption(f'One request: estimated gross charge ${tariff/1000:.3f} before credits. Publication cost–benefit: open Scrooge from the Module menu.')
+    from research_platform_ui import route
+    st.button('Open Scrooge cost–benefit laboratory',on_click=route,args=('26. Scrooge / publication economics',),key='cfp_scrooge')
     if query: st.markdown('[Open browser search](https://www.google.com/search?q='+quote_plus(query+' conference call for papers')+')')
     if st.button('Search live'):
         try: st.session_state['_v6_cfp']=cfp_search(query,key)

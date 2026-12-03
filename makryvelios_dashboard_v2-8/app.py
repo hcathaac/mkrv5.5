@@ -1,4 +1,4 @@
-"""Makryvelios Research Analytics & Econometrics Workbench v6.2.1-rc1.
+"""Makryvelios Research Analytics & Econometrics Workbench v6.3.0-rc1.
 
 Run locally:  streamlit run app.py
 """
@@ -62,6 +62,10 @@ from workbench_v6 import frame_hash, METHODS
 from research_platform import project_read
 from research_pipeline_ui import PAGE as PIPELINE_PAGE, pipeline_ui
 from research_platform_ui import PAGES as PLATFORM_PAGES, validation_ui, projects_ui, peer_ui, journals_ui, simulation_ui, exports_ui, connector_ui
+from scrooge import PAGE as SCROOGE_PAGE
+from scrooge_ui import scrooge_ui
+from ita_comparative import PAGE as ITALAB_PAGE
+from ita_comparative_ui import ita_comparative_ui
 from workbench_v6_ui import NEW_PAGES, clear_session, invalidate_on_change, overview, cleaner, loans, conferences, zotero
 from workbench_navigation import HOME, PIPELINE, observe as observe_navigation, navigate as navigate_module
 
@@ -139,7 +143,7 @@ section[data-testid="stSidebar"] [data-testid="stTextInput"] input::placeholder{
 .stApp [data-testid="stChatMessage"] [data-testid="stMarkdownContainer"] *{color:#fff!important;-webkit-text-fill-color:#fff!important}
 
 </style>
-<div class="hero"><span class="status">RESEARCH WORKBENCH v6.2.1-rc1 · ALL v5.7.2 + EARLIER CAPABILITIES RETAINED</span><h1>Makryvelios Research Intelligence</h1><p>Prepare data · Analyse · Validate · Publish. Your datasets, your research, your API keys.</p></div>
+<div class="hero"><span class="status">RESEARCH WORKBENCH v6.3.0-rc1 · ALL v5.7.2 + EARLIER CAPABILITIES RETAINED</span><h1>Makryvelios Research Intelligence</h1><p>Prepare data · Analyse · Validate · Publish. Your datasets, your research, your API keys.</p></div>
 """, unsafe_allow_html=True)
 
 
@@ -265,7 +269,7 @@ with st.sidebar:
         "12D. Agentic Research Mode",
         "13. Methods & reproducibility",
     ]
-    pages.extend(NEW_PAGES + PLATFORM_PAGES + [PIPELINE_PAGE])
+    pages.extend(NEW_PAGES + PLATFORM_PAGES + [PIPELINE_PAGE, SCROOGE_PAGE, ITALAB_PAGE])
     groups = ["All modules"] + list(dict.fromkeys(row[0] for row in METHODS))
     family = st.selectbox("Method family", groups, key="_v6_family")
     visible_pages = pages if family == "All modules" else [pages[0]] + [row[1] for row in METHODS if row[0] == family and row[1] in pages]
@@ -491,7 +495,7 @@ if df.empty and page == "9. Detailed Greece GIS":
     st.plotly_chart(detailed_offline_map_figure(empty_map, "value", nuts2_geojson=n2, nuts3_geojson=n3, title="Greece · NUTS-2 / NUTS-3 · no mapped values"), width="stretch")
     st.stop()
 
-if df.empty and page not in {"12B. Research Command Chair", "12D. Agentic Research Mode", "13. Methods & reproducibility", "3. Research questions", *NEW_PAGES, *PLATFORM_PAGES, PIPELINE_PAGE}:
+if df.empty and page not in {"12B. Research Command Chair", "12D. Agentic Research Mode", "13. Methods & reproducibility", "3. Research questions", *NEW_PAGES, *PLATFORM_PAGES, PIPELINE_PAGE, SCROOGE_PAGE, ITALAB_PAGE}:
     st.info("Upload one or more Excel/CSV files in the sidebar. The app accepts multiple files and multiple workbook sheets simultaneously.")
     st.stop()
 
@@ -2033,6 +2037,10 @@ elif page == PLATFORM_PAGES[6]:
     connector_ui()
 elif page == PIPELINE_PAGE:
     pipeline_ui()
+elif page == SCROOGE_PAGE:
+    scrooge_ui()
+elif page == ITALAB_PAGE:
+    ita_comparative_ui(df)
 elif page == "13. Methods & reproducibility":
     module_guide("Document the analytical coverage, implementation choices and reproducibility route.", "Use the catalogue to identify an estimator, then retain the exported data, model configuration, seed and software version with the manuscript.", "Reproducibility requires the exact data version and transformations, not only the estimator name.")
     st.subheader("Implemented analytical families")

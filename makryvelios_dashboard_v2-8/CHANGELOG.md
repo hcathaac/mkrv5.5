@@ -282,3 +282,6 @@ No historic data, research catalogues or case-specific funding presets. User-def
 - Adds validation centre, portable project manager, manuscript review, journal discovery, funding and debt-stress scenario simulator, publication export centre, and optional separately hosted authenticated MCP adapter.
 - Reorders navigation and introduces workflow quick access; keeps all previous statistical engines and geographic assets. No historical datasets or credentials bundled.
 - Candidate verification: 52 targeted tests passed; one PyArrow roundtrip skipped; full Streamlit and external service integration pending.
+
+## v6.3.0-rc1 — 2026-12-03
+Add Scrooge publication economics and ITA comparative laboratory; preserve existing native algorithms and pipeline. See V63_RELEASE_NOTES.md for scope, attribution, limitations and validation.

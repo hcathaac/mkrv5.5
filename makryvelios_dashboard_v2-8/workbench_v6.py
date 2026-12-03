@@ -47,6 +47,8 @@ METHODS.extend([
  ('Research & publication','25. Guided research pipeline','Approval-gated audit, cleaning, design, native analyses, claim verification, review and private publication package.')])
 
 
+METHODS.extend([('Research & publication','26. Scrooge / publication economics','Discover journal leads; compare reviewed fee, deadline, ranking and scope evidence.'),('Policy & optimisation','12A.1C ITA comparative laboratory','Common-input ITA experiments and shared stress scenarios; feasibility and Pareto selection.')])
+
 def frame_hash(frame):
     schema=json.dumps([(str(c),str(d)) for c,d in zip(frame.columns,frame.dtypes)],ensure_ascii=False)
     return hashlib.sha256((schema+'\n'+frame.to_csv(index=False)).encode('utf-8')).hexdigest()
