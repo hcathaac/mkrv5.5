@@ -1,3 +1,9 @@
+# v6.4.0-rc1 — 2026-12-16
+
+- Add native `ita_advanced` route with 22 explicitly configured computational components and benchmarks.
+- Add ITA research profiles, explicit exclusions, per-method private checkpoints, and all-pair comparisons.
+- Full protocol gate remains blocked pending independent validation; no real-data optimisation claimed.
+
 # 6.0.0-rc1 — integrated upgrade candidate
 
 - Blank input, removal of bundled R&D workbook, guarded intake/combination, corrected CSV reading, grouped methods and overview router.

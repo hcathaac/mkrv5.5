@@ -1,3 +1,7 @@
+# v6.4.0-rc1 — scoped ITA integration
+
+See `ITA_V64_GUIDE.md` and the package root README before execution. Full revised scientific protocol is not certified. Earlier documentation below is retained for historical reference.
+
 
 
 Version 5.8.5 is a strictly additive context-budget reliability hotfix over v5.8.4. Agentic AI requests now use bounded user-visible Compact/Standard/Extended evidence profiles, prioritise mapped research-role variables and relevance-ranked PDF passages, expose per-request RQ batching and show a conservative token estimate before execution. Provider/model selection remains manual and visible; no hidden provider/model fallback is introduced. All v5.8.4 structured-synthesis behaviour and every earlier analytical capability are retained.

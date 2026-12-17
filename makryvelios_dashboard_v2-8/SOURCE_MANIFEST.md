@@ -1,9 +1,9 @@
-# Source manifest — v6.3.0-rc1
+# Source manifest — v6.4.0-rc2
 
-Local release candidate based on verified v6.2.1 upstream commit `6444c853879137ba545ec9f82852db54cce2f585`; not itself committed. All entries SHA-256; manifest excludes itself and caches.
+Local candidate; no GitHub commit or deployment. SHA-256 excludes this manifest and caches.
 
 - `.streamlit/config.toml`: `e3e519f8f36d971e2c11cc5e7f15af2b3e91f34daa91480437e747dee06e1a7e`
-- `CHANGELOG.md`: `929dc87288c66c921ad34f1aaa71a7e85dcd16085773d8fa7ebbdf4fa1d18d0e`
+- `CHANGELOG.md`: `68b12705e4cdb69cd58aeb6491df90aabb56d2a8758c039753e0caff666561ea`
 - `DEPLOY_v5_5_2.md`: `0b952a9ff2e7a308c2761bb95a8f3542428ed860a5388589cf94a3c9a3efdd6b`
 - `DEPLOY_v5_5_3.md`: `91458196a0c73a22c557aae4791e0b1d73e3ae5ddd154d207d8af4820c71f8bb`
 - `DEPLOY_v5_6_1.md`: `65abae3f64bf284ae39a212673b83db6091ca4dcb756b525f56db03cb220c2d4`
@@ -18,7 +18,8 @@ Local release candidate based on verified v6.2.1 upstream commit `6444c853879137
 - `DEPLOY_v5_8_5.md`: `25089cfa36b49ebfa46afaabdd92e34dde619943c331f39270ca88fcfc71c0da`
 - `DEPLOY_v5_8_6.md`: `d1125335f4d03050504d2a535fba465f2df33616bdebc74701b210973aba7a55`
 - `GITHUB_STREAMLIT_UPDATE.md`: `6cd2af08375b4e218c09fd49fd4b0a78bb80515d2dbf76cefbb4360c7bc5ba72`
-- `README.md`: `f0ff10af3e877b7a31e5e326d6acbfbb465cd7299602d7879825c96654a15bf6`
+- `ITA_V64_GUIDE.md`: `1c683112ddcf39bc007a3d44fb0cbd3e8585b87cf1d8b83470b8f5985527ae78`
+- `README.md`: `c6f0ca2ec1d64c1c175c2338f5a79607e26d046b5eebf9abe1dd313e7ab5415f`
 - `V63_RELEASE_NOTES.md`: `c2b863b6a0cc4423feb1261607db64bd30d0e4e0b28118e65f0b655b39f93791`
 - `VALIDATION_v5_7_0.md`: `6dc2057473fd88dc601133683432dcae66ef7080c4f14167d387bd66f956605e`
 - `VALIDATION_v5_7_1.md`: `a8bff7faa9d5562c65e7601d2f540e72a8a299b967f8e8a806006ec807b41eac`
@@ -30,13 +31,13 @@ Local release candidate based on verified v6.2.1 upstream commit `6444c853879137
 - `VALIDATION_v5_8_4.md`: `4db7138b5a50a33002402f7680bbb6916fbf078a6726609a9d929d9e0f68383b`
 - `VALIDATION_v5_8_5.md`: `8183c3910dfa4af09fdfb44af03e9d443cb8618f5cf88cc06427201cab257f29`
 - `VALIDATION_v5_8_6.md`: `2d341d870ddb7b50b56d31a642742567b3354baa2a56391e34da7a1fc02d1f00`
-- `VERSION.txt`: `b2fc8dcc2acd520119281edc1ab1f305c45a95b77adda4b73c7413df05bc423b`
+- `VERSION.txt`: `9f1ca07d56f4b1769a0fa7bece2f7c1a9023fcddc695ef1b0fd77e9470db7c3c`
 - `advanced_analytics.py`: `2cdfebad25833c94d1cd9e43179d9279a1436c0743c92d29711b7c332698170c`
 - `agentic_research.py`: `895aa4003b889d9fdd95e055ef350bc47950e0aea6ee11577bbca2ed4317c82b`
 - `agentic_ui.py`: `4a324f7545a63f842990b55a43733cb999492513a878a19f963b7c565e91534e`
 - `analysis_recipes.py`: `b4bcda90315e7899817dd23984dfbaf4068bac2c03e5bd0175976c5512e86744`
 - `analytics_core.py`: `e6c196e37fe8495d65781d7e0c5ebd1c17c8c881259b1e60df28f1ae3006babf`
-- `app.py`: `639c3c0f695826574e94fd4f99c5f2236d29c6e29e42a52c808a7532c8d9855e`
+- `app.py`: `8d8eb940ee8ea1ab57bc452e1f191221d380c64462d568a9c768ef584d7e808a`
 - `confirmatory_analytics.py`: `6525149dd68d6aee03efab7f01fe59c6b178ef67a8494b5c960727d95389a7a2`
 - `confirmatory_ui.py`: `6cbbd3bfee7b3819696c220c6fd3e7ba3eb215502970b8ccf5addb9ea567a1f2`
 - `data/greece_nuts2_2024.geojson`: `7a0b2950b7ca3fa862567faae3929ae5fed84a011f70b122571a8dab76a8e807`
@@ -69,13 +70,21 @@ Local release candidate based on verified v6.2.1 upstream commit `6444c853879137
 - `documentation/WORKBENCH_V61.md`: `114ba50c7af542d4b72d746632a52a11f9dd33610d4bdbd75e30f9bb1ae79e97`
 - `documentation/WORKBENCH_V62_PIPELINE.md`: `cbf6335ee71de926e063b973b530a23a366177fe9b53c853dbf8ad0ded2eb202`
 - `documentation/build_documentation.py`: `b4e36f16efe0b90365d7886e79ec296813b2a529e73e537f2bf137bd67c32f17`
+- `examples/ITA_SYNTHETIC_COMPARISON.csv`: `1afe2af0644e0c2047ccefd3b71d0c8807a00d8bd0d9019d3f61cbfd41364757`
+- `examples/ITA_SYNTHETIC_COVERAGE.csv`: `e4878f23d7e931bac86264a4f1e032c91761dfaf94c3ca7d931b9a0f1f20cb55`
+- `examples/ITA_SYNTHETIC_GATE3.json`: `a67194a8f64e00876b7df1fbb3494b1230677784f7113c718d416b58980d446a`
+- `examples/ITA_SYNTHETIC_INPUT.csv`: `cbfd22ebcce0f372c1944ece5e11028cbaf984ded7a3d42816e7b80b634ee962`
 - `frontier_methods.py`: `02e98d1b1bca27a80f103ce48285da4116a031c796b98ad62aaee43789b60ffb`
 - `frontier_ui.py`: `6fbec51294c100f2e338a571310a609de2351f0cb2d9e6880fff7941809bf19e`
 - `gams_compat.py`: `e2d7637630b026cb8e3b53e8f832a7a47de703f632a308d9f00534c0ef76f3fc`
 - `gams_ui.py`: `9acec811351f0c9e74cabd5db845432c61be35b2e2b5b064d6a4bc22b7f964eb`
 - `ita.py`: `ad623165d1e7448749e150bcc1c47b5bc218eb3a4639286b6d4563a1a2f42375`
+- `ita_advanced.py`: `ce73b8d8d8fc85ca9e4e8b0ad10d954fbd8a9a43f7b3459d269196b333300d1d`
+- `ita_certification.py`: `73c9807ba0dec2d6bb3bb2dcbe7086656a615cd21fc73ded8f7f151ebb0fb134`
 - `ita_comparative.py`: `4bcbe26f56796c1a568dc82a64581b168deba29ab5ea076b9f1f87ab889381fb`
 - `ita_comparative_ui.py`: `c298915f1ff86493b5e8a9b5c2153b2e3aab9990c5053c452895a809201d3caa`
+- `ita_numerical_qa.py`: `4363a93c2978ebb45e57deed008dc1475bb6c944bb9b0e4006fce25301545644`
+- `ita_source.py`: `5de8d290ebf986b472fe1d3f3490f015455e0a2ad4c61e373cad826feeb94dc7`
 - `ita_ui.py`: `b8c98b59d89cbff212de6b2c3f1f04defb8a8ee370d2d0d52ec7ab8c4d98f082`
 - `legacy_rd.py`: `8ed9dd8ebc7838ac00e02eacf53b14ac668ee5c0a6b3a26f12b6bb0d71b454db`
 - `llm_bridge.py`: `57b2ed501d4f72ad48b625aece963e9fdeeb3f1594cf2dc813f21b39af41021e`
@@ -88,8 +97,8 @@ Local release candidate based on verified v6.2.1 upstream commit `6444c853879137
 - `requirements-connector.txt`: `7ca91a960eafdf445504fb5a47ed99f3bd7e7f6e176d049ef6b53bd193b2af03`
 - `requirements.txt`: `4a09d943f54b78da8ba0e159820dd20f50002d3dc3a38035fdbe34a12c8d148e`
 - `research_chair.py`: `4bc3113c435d07963e16089d5f8585c7a20afec14e6de0a3983d4f16dfe292dc`
-- `research_pipeline.py`: `95d082522f3b0d5f617908c9ac5b2a95cb76eef25d2d8c4b05666ad87bc9d78f`
-- `research_pipeline_ui.py`: `c4c2ae6d2dff32d30b8532f86eed0ff88a097ff2de5388332447ec83c18d2d7d`
+- `research_pipeline.py`: `a7c06f82d2c43047d9afaa58a783f8af2b8326aa0b40c907cd38ba347a6fc3f6`
+- `research_pipeline_ui.py`: `b13f42730817b7095f589c71124244724cfaf530f184cb3575bd8b0e91ccd89a`
 - `research_platform.py`: `27f248602e034edf4543f39931138037a05d079286cb4b5dd29b0313264d5f3a`
 - `research_platform_ui.py`: `36d1194bfec54a192e97ad63ea6d42aa950f2e7baa2caf2aa86d81c33804370c`
 - `respondent.py`: `c433a3292674674e32505104aac7ff3383ea669afab09a60e3d9c4c1017fd2ce`
@@ -99,7 +108,7 @@ Local release candidate based on verified v6.2.1 upstream commit `6444c853879137
 - `scrooge.py`: `255d7ae70eea670e9c8172373eadce9ede2f78e26e0c9fbb8c018f99b7c9c8be`
 - `scrooge_ui.py`: `a6d658123b7abdab9c17667802799291a1c10039b31da367fe84bf1ab4cb8994`
 - `tests/app_interactions.py`: `fe16e399509c60d893813badfc5cc5d0a8d7070e7f4dbeddd63b397cda5a817e`
-- `tests/app_smoke.py`: `7231f3502e92717d42d182ccc83791dafb654cfac970f3c824fba067984ae97d`
+- `tests/app_smoke.py`: `f79074f2f2fbe91ad46ab79c283027ca41dd49008b7273f791fc3310c87faa97`
 - `tests/test_agentic_v581.py`: `0f4afd757e996359bf57b47ca82aa4eaa610e3db8c53d741a4009911062a0200`
 - `tests/test_agentic_v583.py`: `274238900bf4ab85b79cec02129447454a93089f5441dfd439fbf45e036d6c14`
 - `tests/test_agentic_v584.py`: `c424f68375e0939f2d912026c6ded4bb36854eae879dc117d1cbfcec66032d24`
@@ -114,6 +123,8 @@ Local release candidate based on verified v6.2.1 upstream commit `6444c853879137
 - `tests/test_research_pipeline.py`: `85e887a1e32eb26d31d200011d74853807cf50ff12f37bda3073a1b9a58a4aba`
 - `tests/test_research_platform.py`: `dc6ccba777b0c7bf9ef362e5f7a447614389127d4b4e616bc6a58199c76f7d77`
 - `tests/test_v63.py`: `3de99592f2ba8eb61d753d2af7dae6714a7bef1e631d9fae5d756712a4ac8c43`
+- `tests/test_v64_ita.py`: `40bd6904d08e685d84676c73c45af992a4cee7e6215f72300b16b221ef76c637`
+- `tests/test_v64_rc2.py`: `f19816e43077b5e7a3d24640bf99dfff6d03b1b21b6a23bfb6c492a914d242b8`
 - `tests/test_workbench_v6.py`: `6d3c31475df38c2d9401470e0441029ec3a0e221a64e3de09305f7c2cb263412`
 - `visuals.py`: `89675c2b69167af15050a50c92f81658c582755045e86d48480ac0a0cebc3da6`
 - `workbench_connector.py`: `da7e3705a2372cb5ad13265a60f4aac359b9ee698c98a333e6bdb5efd21a8869`

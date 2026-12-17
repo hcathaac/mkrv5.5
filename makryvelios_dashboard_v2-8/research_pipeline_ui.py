@@ -11,6 +11,7 @@ def make_template(s,root):
     gate=s['next_gate']; cols=s.get('active_columns',[])
     if gate==1: return {'cleaning':{n:{} for n in s['sources']},'integration':{'mode':'separate','sources':s['sources'][:1],'reason':''},'missingness_policy':'','review_note':''}
     if gate==2: return {'research_questions':[{'id':'RQ1','group':'Descriptive','question':s['question'],'type':'descriptive'}],'hypotheses':[],'source_notes':[],'gap':'','literature_limitations':''}
+    if gate==3 and s.get('profile')=='ita_scoped': return {'analyses':[{'id':'ITA','method':'ita_advanced','params':rp.METHODS['ita_advanced'],'rq_ids':[r['id'] for r in rp.config_at(root,2)['research_questions']][:1],'reason':'','assumptions':'','figures':False}],'multiplicity':'not_applicable','scope_note':''}
     if gate==3: return {'analyses':[{'id':'A1','method':'descriptive','params':{'columns':[]},'rq_ids':[r['id'] for r in rp.config_at(root,2)['research_questions']][:1],'reason':'','assumptions':'','figures':False}],'multiplicity':'not_applicable','scope_note':''}
     if gate==4:
         d=rp.config_at(root,2); return {'markdown':'','rq_answers':[{'id':r['id'],'status':'not_answerable','answer':'','evidence_ids':[]} for r in d['research_questions']],'hypothesis_assessments':[{'id':h['id'],'verdict':'not_tested','reason':'','evidence_ids':[]} for h in d['hypotheses']],'numeric_claims':[],'bibliography':[],'originality_note':''}
@@ -23,20 +24,20 @@ def pipeline_ui():
     holder=st.session_state.get('_v6_pipeline_temp')
     if holder is None:
         st.info('Start a fresh independent research session here. Sidebar datasets are not implicitly reused; this runner has its own inputs and no previous analysis cache.')
-        q=st.text_area('Principal research objective',key='_v6_pipeline_objective'); files=st.file_uploader('Upload datasets and supporting PDF / DOCX',type=[x[1:] for x in sorted(rp.DATA_EXT|rp.DOC_EXT)],accept_multiple_files=True,key='_v6_pipeline_inputs')
+        profile=st.selectbox('Research profile (cannot change within a run)',['generic','ita_scoped','ita_full'],format_func=lambda x:{'generic':'General research','ita_scoped':'ITA — explicitly scoped components (candidate)','ita_full':'ITA — full protocol (blocked in this candidate)'}[x]); q=st.text_area('Principal research objective',key='_v6_pipeline_objective'); files=st.file_uploader('Upload datasets and supporting PDF / DOCX',type=[x[1:] for x in sorted(rp.DATA_EXT|rp.DOC_EXT)],accept_multiple_files=True,key='_v6_pipeline_inputs')
         archive=st.file_uploader('Or restore your own trusted private checkpoint (same code and environment)',type=['zip'],key='_v6_pipeline_restore')
         if st.button('Start / restore private research run',type='primary',disabled=not archive and (not files or not q.strip())):
             tmp=tempfile.TemporaryDirectory(prefix='mkrv_pipeline_'); root=Path(tmp.name)
             try:
                 if archive: rp.restore(root,archive.getvalue())
-                else: rp.new_run(root,[(f.name,f.getvalue()) for f in files],q)
+                else: rp.new_run(root,[(f.name,f.getvalue()) for f in files],q,profile)
                 st.session_state['_v6_pipeline_temp']=tmp; st.rerun()
             except Exception as e: tmp.cleanup(); st.error(str(e))
         return
     root=Path(holder.name)
     try: s=rp.status(root)
     except Exception as e: st.error(str(e)); return
-    gate=s['next_gate']; st.progress(min(gate,7)/7,text=f'{min(gate,7)} / 7 stages completed'); st.caption(f"Run {s['run_id'][:12]} · {s['application_version']} · {s['status']}")
+    gate=s['next_gate']; st.caption('Research profile: '+s.get('profile','generic')); st.progress(min(gate,7)/7,text=f'{min(gate,7)} / 7 stages completed'); st.caption(f"Run {s['run_id'][:12]} · {s['application_version']} · {s['status']}")
     st.dataframe(pd.DataFrame([{'Stage':i,'Purpose':n,'Status':'Completed' if i<gate else ('Current' if i==gate else 'Waiting')} for i,n in enumerate(rp.GATES)]),hide_index=True)
     st.warning('Checkpoint contains private inputs and evidence. Download only to authorised storage; source text and row-level results may be confidential.')
     if st.button('Prepare downloadable checkpoint',key='_v6_pipeline_checkpoint'):
@@ -50,6 +51,7 @@ def pipeline_ui():
                 data=rp.inspect_stage(root,k,0,30)
                 with st.expander(k): st.json(data,expanded=False)
             except ValueError: pass
+        if any(a['kind']=='ita_progress' for a in s['artifacts']): st.caption('Private completed method checkpoints: '+str(sum(a['kind']=='ita_progress' for a in s['artifacts']))+' (not final evidence until Gate 3 completes).')
         if s['tables']:
             t=st.selectbox('Native result table',list(s['tables']),format_func=lambda x:x+' — '+s['tables'][x]['name'],key='_v6_pipeline_table'); v=rp.evidence(root,t); st.dataframe(pd.DataFrame(v['rows'],columns=v['columns']),hide_index=True); st.caption(f"First {len(v['rows'])} of {v['total_rows']} rows. Complete JSON/CSV in checkpoint.")
         paths=[x['path'] for x in s['artifacts'] if x['path'].endswith(('.zip','.docx','.md','.csv','.json','.pdf','.png','.svg','.html','.parquet'))]
@@ -57,7 +59,7 @@ def pipeline_ui():
             selected=st.selectbox('Choose native file to download',paths,key='_v6_pipeline_artifact'); st.download_button('Download selected file',(root/selected).read_bytes(),Path(selected).name)
     if gate<=6:
         st.subheader(f'{gate}. {rp.GATES[gate]}')
-        if s['status']=='blocked': st.error(s['history'][-1].get('error','Gate blocked')); st.caption('Revoke pending approval and correct the configuration; no gate was advanced.')
+        if s['status']=='blocked': st.error(s['history'][-1].get('error','Gate blocked')); st.caption('Retry the unchanged approval to resume verified method checkpoints, or revoke and correct the configuration. No gate was advanced.')
         if s['pending']:
             st.info(f"Approved configuration · {s['pending']['reviewer']} · {s['pending']['approval_id'][:12]}"); st.json(s['pending']['config'],expanded=False)
             a,b=st.columns(2)
